@@ -6,8 +6,9 @@
     <h1>{{ $author->first_name }} {{ $author->last_name }}</h1>
 
     <p>
-        <strong>E-naslov:</strong> {{ $author->email ?? '–' }}<br>
-        <strong>Letnica rojstva:</strong> {{ $author->birth_year ?? '–' }}<br>
+        <strong>E-naslov:</strong> {{ $author->email ?? '-' }}<br>
+        <strong>Letnica rojstva:</strong> {{ $author->birth_year ?? '-' }}<br>
+        <strong>Opomba:</strong> {{ $author->note ?? '-' }}<br>
         <strong>Aktiven:</strong> {{ $author->is_active ? 'da' : 'ne' }}
     </p>
 

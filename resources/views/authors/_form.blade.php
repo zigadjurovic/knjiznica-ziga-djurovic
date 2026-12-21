@@ -28,6 +28,12 @@
     <small>{{ $message }}</small>
 @enderror
 
+<label for="note">Opomba</label>
+<input type="text" id="note" name="note" value="{{ old('note', $author->note) }}">
+@error('note')
+    <small>{{ $message }}</small>
+@enderror
+
 <input type="hidden" name="is_active" value="0">
 <label>
     <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $author->is_active))>

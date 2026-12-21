@@ -16,6 +16,7 @@ class Author extends Model
         'email',
         'birth_year',
         'bio',
+        'note',
         'is_active',
     ];
 

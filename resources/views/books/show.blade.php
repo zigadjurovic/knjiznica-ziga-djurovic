@@ -18,7 +18,7 @@
         @if ($book->author)
             <a href="{{ route('authors.show', $book->author) }}">{{ $book->author->first_name }} {{ $book->author->last_name }}</a>
         @else
-            –
+            -
         @endif
         <br>
         <strong>ISBN:</strong> {{ $book->isbn }}<br>
@@ -26,7 +26,7 @@
         <strong>Število strani:</strong> {{ $book->pages }}<br>
         <strong>Število izvodov:</strong> {{ $book->copies }}<br>
         <strong>Na voljo za izposojo:</strong> {{ $book->is_available ? 'da' : 'ne' }}<br>
-        <strong>Datum izida:</strong> {{ $book->published_at?->format('d. m. Y') ?? '–' }}
+        <strong>Datum izida:</strong> {{ $book->published_at?->format('d. m. Y') ?? '-' }}
     </p>
 
     <div role="group">

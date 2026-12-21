@@ -20,6 +20,7 @@ class AuthorRequest extends FormRequest
             'email' => ['nullable', 'email', 'max:255', Rule::unique('authors', 'email')->ignore($this->route('author'))],
             'birth_year' => ['nullable', 'integer', 'between:1000,' . date('Y')],
             'bio' => ['nullable', 'string', 'max:5000'],
+            'note' => ['nullable', 'string', 'max:255'],
             'is_active' => ['required', 'boolean'],
         ];
     }
@@ -46,6 +47,7 @@ class AuthorRequest extends FormRequest
             'email' => 'e-naslov',
             'birth_year' => 'letnica rojstva',
             'bio' => 'biografija',
+            'note' => 'opomba',
             'is_active' => 'aktiven',
         ];
     }
