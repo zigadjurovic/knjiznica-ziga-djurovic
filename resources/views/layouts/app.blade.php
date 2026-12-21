@@ -42,6 +42,73 @@
             margin-bottom: 2rem;
         }
 
+        .glava nav {
+            max-width: 1000px;
+        }
+
+        .glava nav li {
+            padding-top: 0.6rem;
+            padding-bottom: 0.6rem;
+        }
+
+        main.container,
+        .noga .container {
+            max-width: 1000px;
+        }
+
+        .gumbi {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .gumbi form {
+            margin: 0;
+        }
+
+        .gumbi [role=button],
+        .gumbi button {
+            width: auto;
+            margin: 0;
+            padding: 0.45rem 1.1rem;
+            font-size: 0.95rem;
+        }
+
+        .glava-strani [role=button] {
+            padding: 0.45rem 1.1rem;
+            font-size: 0.95rem;
+        }
+
+        .obrazec {
+            max-width: 720px;
+        }
+
+        .obrazec h1 {
+            margin-bottom: 0.25rem;
+        }
+
+        .obrazec > p {
+            color: var(--barva-siva);
+        }
+
+        .obrazec input:not([type=checkbox]),
+        .obrazec select,
+        .obrazec textarea {
+            padding: 0.5rem 0.75rem;
+            height: auto;
+            margin-bottom: 0.25rem;
+        }
+
+        .obrazec label {
+            margin-top: 0.75rem;
+        }
+
+        .obrazec small {
+            color: #b3261e;
+        }
+
         .glava nav a,
         .glava nav strong {
             color: #fff;

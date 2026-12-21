@@ -3,14 +3,21 @@
 @section('title', 'Urejanje avtorja')
 
 @section('content')
-    <h1>Urejanje avtorja</h1>
+    <div class="obrazec">
+        <h1>Urejanje avtorja</h1>
+        <p>Spremenite podatke in jih shranite.</p>
 
-    <form method="POST" action="{{ route('authors.update', $author) }}">
-        @csrf
-        @method('PUT')
-        @include('authors._form')
-        <button type="submit">Shrani spremembe</button>
-    </form>
+        <article>
+            <form method="POST" action="{{ route('authors.update', $author) }}">
+                @csrf
+                @method('PUT')
+                @include('authors._form')
 
-    <a href="{{ route('authors.show', $author) }}">Nazaj</a>
+                <div class="gumbi">
+                    <button type="submit">Shrani spremembe</button>
+                    <a href="{{ route('authors.show', $author) }}" role="button" class="secondary outline">Prekliči</a>
+                </div>
+            </form>
+        </article>
+    </div>
 @endsection

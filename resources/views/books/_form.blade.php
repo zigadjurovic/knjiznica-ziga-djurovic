@@ -25,39 +25,50 @@
     <small>{{ $message }}</small>
 @enderror
 
-<label for="isbn">ISBN</label>
-<input type="text" id="isbn" name="isbn" value="{{ old('isbn', $book->isbn) }}">
-@error('isbn')
-    <small>{{ $message }}</small>
-@enderror
+<div class="grid">
+    <div>
+        <label for="isbn">ISBN</label>
+        <input type="text" id="isbn" name="isbn" value="{{ old('isbn', $book->isbn) }}">
+        @error('isbn')
+            <small>{{ $message }}</small>
+        @enderror
+    </div>
+    <div>
+        <label for="language">Jezik</label>
+        <select id="language" name="language">
+            @foreach ($languages as $code => $name)
+                <option value="{{ $code }}" @selected(old('language', $book->language) == $code)>{{ $name }}</option>
+            @endforeach
+        </select>
+        @error('language')
+            <small>{{ $message }}</small>
+        @enderror
+    </div>
+</div>
 
-<label for="language">Jezik</label>
-<select id="language" name="language">
-    @foreach ($languages as $code => $name)
-        <option value="{{ $code }}" @selected(old('language', $book->language) == $code)>{{ $name }}</option>
-    @endforeach
-</select>
-@error('language')
-    <small>{{ $message }}</small>
-@enderror
-
-<label for="pages">Število strani</label>
-<input type="number" id="pages" name="pages" value="{{ old('pages', $book->pages) }}">
-@error('pages')
-    <small>{{ $message }}</small>
-@enderror
-
-<label for="copies">Število izvodov</label>
-<input type="number" id="copies" name="copies" value="{{ old('copies', $book->copies) }}">
-@error('copies')
-    <small>{{ $message }}</small>
-@enderror
-
-<label for="published_at">Datum izida</label>
-<input type="datetime-local" id="published_at" name="published_at" value="{{ old('published_at', $book->published_at?->format('Y-m-d\TH:i')) }}">
-@error('published_at')
-    <small>{{ $message }}</small>
-@enderror
+<div class="grid">
+    <div>
+        <label for="pages">Število strani</label>
+        <input type="number" id="pages" name="pages" value="{{ old('pages', $book->pages) }}">
+        @error('pages')
+            <small>{{ $message }}</small>
+        @enderror
+    </div>
+    <div>
+        <label for="copies">Število izvodov</label>
+        <input type="number" id="copies" name="copies" value="{{ old('copies', $book->copies) }}">
+        @error('copies')
+            <small>{{ $message }}</small>
+        @enderror
+    </div>
+    <div>
+        <label for="published_at">Datum izida</label>
+        <input type="datetime-local" id="published_at" name="published_at" value="{{ old('published_at', $book->published_at?->format('Y-m-d\TH:i')) }}">
+        @error('published_at')
+            <small>{{ $message }}</small>
+        @enderror
+    </div>
+</div>
 
 <input type="hidden" name="is_available" value="0">
 <label>

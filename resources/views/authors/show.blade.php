@@ -26,12 +26,12 @@
         @endforelse
     </ul>
 
-    <div role="group">
+    <div class="gumbi">
         <a href="{{ route('authors.edit', $author) }}" role="button">Uredi</a>
         <form method="POST" action="{{ route('authors.destroy', $author) }}" onsubmit="return confirm('Ali res želite izbrisati tega avtorja?')">
             @csrf
             @method('DELETE')
-            <button type="submit" class="secondary">Izbriši</button>
+            <button type="submit" class="secondary outline">Izbriši</button>
         </form>
     </div>
 @endsection

@@ -3,13 +3,20 @@
 @section('title', 'Nov avtor')
 
 @section('content')
-    <h1>Nov avtor</h1>
+    <div class="obrazec">
+        <h1>Nov avtor</h1>
+        <p>Vpišite podatke o novem avtorju.</p>
 
-    <form method="POST" action="{{ route('authors.store') }}">
-        @csrf
-        @include('authors._form')
-        <button type="submit">Shrani</button>
-    </form>
+        <article>
+            <form method="POST" action="{{ route('authors.store') }}">
+                @csrf
+                @include('authors._form')
 
-    <a href="{{ route('authors.index') }}">Nazaj na seznam</a>
+                <div class="gumbi">
+                    <button type="submit">Shrani</button>
+                    <a href="{{ route('authors.index') }}" role="button" class="secondary outline">Prekliči</a>
+                </div>
+            </form>
+        </article>
+    </div>
 @endsection

@@ -3,14 +3,21 @@
 @section('title', 'Urejanje knjige')
 
 @section('content')
-    <h1>Urejanje knjige</h1>
+    <div class="obrazec">
+        <h1>Urejanje knjige</h1>
+        <p>Spremenite podatke in jih shranite.</p>
 
-    <form method="POST" action="{{ route('books.update', $book) }}">
-        @csrf
-        @method('PUT')
-        @include('books._form')
-        <button type="submit">Shrani spremembe</button>
-    </form>
+        <article>
+            <form method="POST" action="{{ route('books.update', $book) }}">
+                @csrf
+                @method('PUT')
+                @include('books._form')
 
-    <a href="{{ route('books.show', $book) }}">Nazaj</a>
+                <div class="gumbi">
+                    <button type="submit">Shrani spremembe</button>
+                    <a href="{{ route('books.show', $book) }}" role="button" class="secondary outline">Prekliči</a>
+                </div>
+            </form>
+        </article>
+    </div>
 @endsection

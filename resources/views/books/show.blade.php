@@ -29,12 +29,12 @@
         <strong>Datum izida:</strong> {{ $book->published_at?->format('d. m. Y') ?? '-' }}
     </p>
 
-    <div role="group">
+    <div class="gumbi">
         <a href="{{ route('books.edit', $book) }}" role="button">Uredi</a>
         <form method="POST" action="{{ route('books.destroy', $book) }}" onsubmit="return confirm('Ali res želite izbrisati to knjigo?')">
             @csrf
             @method('DELETE')
-            <button type="submit" class="secondary">Izbriši</button>
+            <button type="submit" class="secondary outline">Izbriši</button>
         </form>
     </div>
 @endsection
