@@ -10,7 +10,7 @@
     <header class="container">
         <nav>
             <ul>
-                <li><strong>Knjižnica</strong></li>
+                <li><strong>Knjižnica - Žiga Djurovič</strong></li>
             </ul>
             <ul>
                 <li><a href="{{ route('books.index') }}">Knjige</a></li>
